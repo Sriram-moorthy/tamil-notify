@@ -1,0 +1,322 @@
+{
+  "order_placed": {
+    "text": "Hi {user_name}, we have received your order {order_id}. Thank you for shopping with us!",
+    "category": "orders",
+    "description": "Sent right after a customer places an order.",
+    "sample_data": {"user_name": "Priya", "order_id": "ORD-TEST-1001"}
+  },
+  "order_confirmed": {
+    "text": "Your order {order_id} is confirmed and is being packed.",
+    "category": "orders",
+    "description": "Sent when the seller accepts the order.",
+    "sample_data": {"order_id": "ORD-TEST-1002"}
+  },
+  "order_shipped": {
+    "text": "Good news, {user_name}! Your order {order_id} has shipped. Your tracking ID is {tracking_id}",
+    "category": "orders",
+    "description": "Sent when the order leaves the warehouse.",
+    "sample_data": {"user_name": "Arun", "order_id": "ORD-TEST-1003", "tracking_id": "TRK-TEST-0001"},
+    "tags": ["edge-case:ends-with-placeholder"]
+  },
+  "order_handed_to_courier": {
+    "text": "We have handed your order {order_id} to {courier_name}. Expected delivery: {delivery_date}.",
+    "category": "orders",
+    "description": "Sent when a delivery partner picks up the order.",
+    "sample_data": {"order_id": "ORD-TEST-1004", "courier_name": "Sample Couriers", "delivery_date": "5 January"},
+    "tags": ["edge-case:case-ending"]
+  },
+  "order_out_for_delivery": {
+    "text": "{user_name}, your order {order_id} is out for delivery today. Please keep your phone nearby.",
+    "category": "orders",
+    "description": "Sent on the morning of delivery.",
+    "sample_data": {"user_name": "Meena", "order_id": "ORD-TEST-1005"},
+    "tags": ["edge-case:starts-with-placeholder"]
+  },
+  "order_delivered": {
+    "text": "Your order {order_id} has been delivered. We hope you enjoy it!",
+    "category": "orders",
+    "description": "Sent once delivery is complete.",
+    "sample_data": {"order_id": "ORD-TEST-1006"}
+  },
+  "order_delayed": {
+    "text": "Sorry, your order {order_id} is delayed. The new delivery date is {delivery_date}.",
+    "category": "orders",
+    "description": "Sent when the expected delivery date moves later.",
+    "sample_data": {"order_id": "ORD-TEST-1007", "delivery_date": "8 January"}
+  },
+  "order_cancelled": {
+    "text": "Your order {order_id} has been cancelled. Any amount you paid will be refunded.",
+    "category": "orders",
+    "description": "Sent when an order is cancelled.",
+    "sample_data": {"order_id": "ORD-TEST-1008"}
+  },
+  "order_refund_started": {
+    "text": "We are refunding ₹{amount} for order {order_id}. You will see ₹{amount} in your account within 7 days.",
+    "category": "orders",
+    "description": "Sent when a refund is started for a cancelled or returned order.",
+    "sample_data": {"amount": "499.00", "order_id": "ORD-TEST-1009"},
+    "tags": ["edge-case:repeated-placeholder"]
+  },
+  "order_summary": {
+    "text": "Hi {user_name}, order {order_id} for ₹{amount} from {merchant_name} will arrive by {delivery_date}.",
+    "category": "orders",
+    "description": "Sent as a summary of an upcoming delivery.",
+    "sample_data": {"user_name": "Priya", "order_id": "ORD-TEST-1010", "amount": "1,250", "merchant_name": "Example Store", "delivery_date": "6 January"},
+    "tags": ["edge-case:many-placeholders", "edge-case:case-ending"]
+  },
+  "order_items_on_the_way": {
+    "text": "{count} items in your order {order_id} are on the way.",
+    "category": "orders",
+    "description": "Sent when several items of an order ship together.",
+    "sample_data": {"count": "3", "order_id": "ORD-TEST-1011"},
+    "tags": ["edge-case:plural", "edge-case:starts-with-placeholder"]
+  },
+  "order_return_pickup": {
+    "text": "Return pickup for order {order_id} is set for {pickup_date}. Please keep the item packed.",
+    "category": "orders",
+    "description": "Sent when a return pickup is scheduled.",
+    "sample_data": {"order_id": "ORD-TEST-1012", "pickup_date": "9 January"}
+  },
+  "payment_debited": {
+    "text": "₹{amount} was debited on {date} from account ending {account_last4} to {merchant_name}. Balance: ₹{balance}",
+    "category": "payments",
+    "description": "Sent when money is debited from a bank account.",
+    "sample_data": {"amount": "750.00", "date": "2 January", "account_last4": "0000", "merchant_name": "Example Store", "balance": "4,250.00"},
+    "tags": ["edge-case:many-placeholders", "edge-case:case-ending", "edge-case:ends-with-placeholder"]
+  },
+  "payment_credited": {
+    "text": "Your account ending {account_last4} has been credited with ₹{amount}.",
+    "category": "payments",
+    "description": "Sent when money is credited to a bank account.",
+    "sample_data": {"account_last4": "0000", "amount": "2,000.00"}
+  },
+  "payment_received": {
+    "text": "You have received ₹{amount} from {sender_name}. It is now in your account.",
+    "category": "payments",
+    "description": "Sent when another person transfers money to the user.",
+    "sample_data": {"amount": "300.00", "sender_name": "Meena"},
+    "tags": ["edge-case:case-ending"]
+  },
+  "payment_sent": {
+    "text": "₹{amount} has been sent to {recipient_name}. Transaction ID: {transaction_id}.",
+    "category": "payments",
+    "description": "Sent after the user transfers money to someone.",
+    "sample_data": {"amount": "150.00", "recipient_name": "Arun", "transaction_id": "TXN-TEST-0001"},
+    "tags": ["edge-case:case-ending"]
+  },
+  "payment_card_used": {
+    "text": "Your card ending {card_last4} was used at {merchant_name} for ₹{amount}. Not you? Block it in the app.",
+    "category": "payments",
+    "description": "Sent after a card payment.",
+    "sample_data": {"card_last4": "0000", "merchant_name": "Example Store", "amount": "899.00"},
+    "tags": ["edge-case:case-ending"]
+  },
+  "payment_upi_success": {
+    "text": "Your UPI payment of ₹{amount} was successful. Reference number: {transaction_id}",
+    "category": "payments",
+    "description": "Sent when a UPI payment succeeds.",
+    "sample_data": {"amount": "120.00", "transaction_id": "TXN-TEST-0002"},
+    "tags": ["edge-case:ends-with-placeholder"]
+  },
+  "payment_failed": {
+    "text": "Your payment of ₹{amount} for order {order_id} failed. Please try again or use another method.",
+    "category": "payments",
+    "description": "Sent when a payment for an order does not go through.",
+    "sample_data": {"amount": "649.00", "order_id": "ORD-TEST-1013"}
+  },
+  "payment_refund_processed": {
+    "text": "Your refund of ₹{amount} for order {order_id} has been processed.",
+    "category": "payments",
+    "description": "Sent when a refund has been completed.",
+    "sample_data": {"amount": "499.00", "order_id": "ORD-TEST-1009"}
+  },
+  "payment_bill_paid": {
+    "text": "Thank you, {user_name}. Your {bill_type} bill of ₹{amount} has been paid.",
+    "category": "payments",
+    "description": "Sent when a bill payment succeeds.",
+    "sample_data": {"user_name": "Priya", "bill_type": "electricity", "amount": "1,100"}
+  },
+  "payment_low_balance": {
+    "text": "Low balance alert: your account ending {account_last4} has only ₹{balance} left.",
+    "category": "payments",
+    "description": "Sent when the balance falls below the alert limit.",
+    "sample_data": {"account_last4": "0000", "balance": "180.00"}
+  },
+  "payment_autopay_failed": {
+    "text": "AutoPay of ₹{amount} for your {plan_name} plan did not go through. Please pay manually.",
+    "category": "payments",
+    "description": "Sent when an automatic payment fails.",
+    "sample_data": {"amount": "299.00", "plan_name": "Basic"}
+  },
+  "payment_wallet_topup": {
+    "text": "₹{amount} added to your wallet. Your wallet balance is now ₹{balance}.",
+    "category": "payments",
+    "description": "Sent after money is added to the wallet.",
+    "sample_data": {"amount": "500.00", "balance": "820.00"}
+  },
+  "otp_login": {
+    "text": "{otp} is your OTP to log in. It is valid for {minutes} minutes.",
+    "category": "otp",
+    "description": "Sent when a user asks to log in with an OTP.",
+    "sample_data": {"otp": "123456", "minutes": "10"},
+    "tags": ["edge-case:starts-with-placeholder"]
+  },
+  "otp_short": {
+    "text": "Your OTP is {otp}.",
+    "category": "otp",
+    "description": "Sent when a compact OTP message is needed.",
+    "sample_data": {"otp": "111111"},
+    "tags": ["edge-case:short"]
+  },
+  "otp_short_login": {
+    "text": "Login code: {otp}.",
+    "category": "otp",
+    "description": "Sent as a compact login code.",
+    "sample_data": {"otp": "222222"},
+    "tags": ["edge-case:short"]
+  },
+  "otp_transaction": {
+    "text": "OTP {otp} approves a payment of ₹{amount}. Merchant: {merchant_name}. Card ending {card_last4}. Valid for {minutes} minutes.",
+    "category": "otp",
+    "description": "Sent to confirm a card payment.",
+    "sample_data": {"otp": "333333", "amount": "999.00", "merchant_name": "Example Store", "card_last4": "0000", "minutes": "5"},
+    "tags": ["edge-case:many-placeholders"]
+  },
+  "otp_password_reset": {
+    "text": "Use OTP {otp} to reset your password. It expires in {minutes} minutes.",
+    "category": "otp",
+    "description": "Sent when a user asks to reset their password.",
+    "sample_data": {"otp": "444444", "minutes": "10"}
+  },
+  "otp_phone_verification": {
+    "text": "Your verification code is {otp}. Enter it to verify your phone number.",
+    "category": "otp",
+    "description": "Sent to verify a phone number.",
+    "sample_data": {"otp": "555555"}
+  },
+  "otp_email_verification": {
+    "text": "Hi {user_name}, enter code {otp} to verify your email address.",
+    "category": "otp",
+    "description": "Sent to verify an email address.",
+    "sample_data": {"user_name": "Arun", "otp": "666666"}
+  },
+  "otp_expiry_warning": {
+    "text": "Your OTP expires in {minutes} minutes. Please enter it soon.",
+    "category": "otp",
+    "description": "Sent when an unused OTP is about to expire.",
+    "sample_data": {"minutes": "2"}
+  },
+  "otp_expired": {
+    "text": "Your OTP has expired, {user_name}. Tap Resend to get a new one.",
+    "category": "otp",
+    "description": "Sent when a user enters an expired OTP.",
+    "sample_data": {"user_name": "Meena"}
+  },
+  "otp_never_share": {
+    "text": "Never share your OTP with anyone. Our team will never ask you for it.",
+    "category": "otp",
+    "description": "Sent as a safety notice about OTPs.",
+    "sample_data": {},
+    "tags": ["edge-case:no-placeholders"]
+  },
+  "reminder_bill_due": {
+    "text": "Hi {user_name}, your {bill_type} bill of ₹{amount} is due on {due_date}. Pay now to avoid late fees.",
+    "category": "reminders",
+    "description": "Sent a few days before a bill is due.",
+    "sample_data": {"user_name": "Priya", "bill_type": "water", "amount": "350.00", "due_date": "10 January"}
+  },
+  "reminder_bill_overdue": {
+    "text": "Your bill of ₹{amount} was due on {due_date}. Please pay ₹{amount} today.",
+    "category": "reminders",
+    "description": "Sent when a bill is past its due date.",
+    "sample_data": {"amount": "350.00", "due_date": "10 January"},
+    "tags": ["edge-case:repeated-placeholder"]
+  },
+  "reminder_emi_due": {
+    "text": "Your EMI of ₹{amount} is due on {due_date}. Please keep enough balance in your account.",
+    "category": "reminders",
+    "description": "Sent before a loan instalment is collected.",
+    "sample_data": {"amount": "2,500", "due_date": "5 January"}
+  },
+  "reminder_appointment": {
+    "text": "Reminder: your appointment is on {date} at {time}. Please arrive 10 minutes early.",
+    "category": "reminders",
+    "description": "Sent the day before an appointment.",
+    "sample_data": {"date": "7 January", "time": "10:30 AM"}
+  },
+  "reminder_subscription_renewal": {
+    "text": "Your {plan_name} plan renews on {due_date} for ₹{amount}.",
+    "category": "reminders",
+    "description": "Sent before a subscription renews.",
+    "sample_data": {"plan_name": "Premium", "due_date": "15 January", "amount": "199.00"}
+  },
+  "reminder_subscription_expired": {
+    "text": "Your {plan_name} plan has expired. Renew {plan_name} to keep your benefits.",
+    "category": "reminders",
+    "description": "Sent after a subscription expires.",
+    "sample_data": {"plan_name": "Premium"},
+    "tags": ["edge-case:repeated-placeholder"]
+  },
+  "reminder_cart_count": {
+    "text": "You left {count} items in your cart. Complete your order before they sell out!",
+    "category": "reminders",
+    "description": "Sent when a cart with several items is left unused.",
+    "sample_data": {"count": "4"},
+    "tags": ["edge-case:plural"]
+  },
+  "reminder_cart_item": {
+    "text": "Still thinking, {user_name}? {item_name} is waiting in your cart.",
+    "category": "reminders",
+    "description": "Sent when a single item is left in the cart.",
+    "sample_data": {"user_name": "Arun", "item_name": "Sample Backpack"}
+  },
+  "reminder_event_tomorrow": {
+    "text": "Don't forget! {event_name} starts tomorrow at {time}.",
+    "category": "reminders",
+    "description": "Sent one day before a booked event.",
+    "sample_data": {"event_name": "Sample Music Night", "time": "6:00 PM"}
+  },
+  "reminder_event_registration": {
+    "text": "Registrations for {event_name} close on {due_date}. Book your seat today.",
+    "category": "reminders",
+    "description": "Sent before event registration closes.",
+    "sample_data": {"event_name": "Sample Tech Meetup", "due_date": "12 January"}
+  },
+  "account_password_changed": {
+    "text": "Your password was changed. If this was not you, contact support right away.",
+    "category": "account",
+    "description": "Sent after the account password is changed.",
+    "sample_data": {},
+    "tags": ["edge-case:no-placeholders"]
+  },
+  "account_new_login": {
+    "text": "New login on {device_name} at {time}. If this was not you, reset your password.",
+    "category": "account",
+    "description": "Sent when the account is used on a new device.",
+    "sample_data": {"device_name": "Test Phone", "time": "9:15 AM"}
+  },
+  "account_created": {
+    "text": "Welcome, {user_name}! Your account is ready to use.",
+    "category": "account",
+    "description": "Sent after a new account is created.",
+    "sample_data": {"user_name": "Meena"}
+  },
+  "account_profile_updated": {
+    "text": "Hi {user_name}, your profile has been updated successfully.",
+    "category": "account",
+    "description": "Sent after profile details are saved.",
+    "sample_data": {"user_name": "Priya"}
+  },
+  "account_phone_updated": {
+    "text": "Your registered phone number has been updated, {user_name}. Contact support if this was not you.",
+    "category": "account",
+    "description": "Sent after the registered phone number changes.",
+    "sample_data": {"user_name": "Arun"}
+  },
+  "account_locked": {
+    "text": "Your account is locked after several failed logins. Try again after {minutes} minutes.",
+    "category": "account",
+    "description": "Sent when too many login attempts fail.",
+    "sample_data": {"minutes": "30"}
+  }
+}
